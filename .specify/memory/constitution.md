@@ -1,50 +1,80 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+﻿<!--
+Sync Impact Report:
+- Version change: 1.0.0 -> 2.0.0
+- Modified principles: II. Architecture, III. State Management, V. Testing Requirements. Complete replacement of BLoC pattern with Riverpod to match the existing codebase. Fixed formatting typos.
+- Added sections: N/A
+- Removed sections: N/A
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md
+  - ✅ .specify/templates/spec-template.md
+  - ✅ .specify/templates/tasks-template.md
+- Follow-up TODOs: None
+-->
+# Modular Mini-Games Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Code Style & Formatting
+- **Dart Style Rules**: All code MUST strictly adhere to the official dart format guidelines. Lines MUST NOT exceed 80 characters unless explicitly justified.
+- **Naming Conventions**:
+  - Classes, Enums, and Typedefs: PascalCase.
+  - Variables, Methods, and Parameters: camelCase.
+  - Files and Directories: snake_case.
+  - Private variables/methods: Prefix with _.
+- **Folder Structure**: Feature-driven folder structure is MANDATORY (lib/features/feature_name/...). Core utilities go in lib/core/....
+- **Widget Organization**: Large widgets MUST be broken down into smaller, reusable composed widgets instead of helper methods returning Widgets (buildHeader(), etc., are prohibited).
+- **State Management Rules**: Separation of business logic from UI is STRICTLY ENFORCED. UI components MUST solely render state and dispatch events.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Architecture
+- **Required Pattern**: The project MUST utilize a Modular Feature-Driven Architecture combined with the Riverpod pattern.
+- **Layer Boundaries**:
+  - *Presentation*: UI (Widgets) and State Management (Riverpod Providers/Notifiers). Cannot access Data sources directly.
+  - *Domain*: Entities, Repositories (Interfaces), and Use Cases. MUST NOT depend on any external strictly purely UI flutter libraries, though Riverpod annotations for DI and state are permitted.
+  - *Data*: Models, Repositories (Implementations), and Data Sources (Remote/Local).
+- **Dependency Rules**: Dependencies point INWARD. Domain is independent. Presentation and Data depend on Domain.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. State Management
+- **Approved Solutions**:
+flutter_riverpod is the ONLY approved state management and dependency injection solution for complex business logic.
+- **Usage Rules**:
+  - Notifiers/Providers MUST emit new state instances (immutability). Use equatable or freezed for state classes.
+  - Ephemeral/Local UI state (e.g., text field focus, simple animations) MAY use StatefulWidget.
+- **Prohibited Anti-patterns**: Global mutable state (outside providers), calling APIs directly from UI, and putting logic inside build methods are STRICTLY PROHIBITED.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. UI/UX Standards
+- **Reusable Components**: Common UI elements (buttons, text fields, dialogs) MUST be built as reusable components in a shared lib/core/ui package.
+- **Theming Rules**: All styling MUST use the central ThemeData. Hardcoded colors, padding, and text styles in widgets are PROHIBITED.
+- **Responsiveness**: UIs MUST be responsive and adapt to different screen sizes and orientations gracefully.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Testing Requirements
+- **Coverage**: Minimum test coverage of 80% is REQUIRED for Domain and Data layers.
+- **Test Types**:
+  - *Unit Tests*: Mandatory for all Notifiers, UseCases, Repositories, and Utility functions.
+  - *Widget Tests*: Mandatory for all core reusable UI components.
+  - *Integration Tests*: Required for critical user journeys.
+- **Testability**: Code MUST use Dependency Injection (via Riverpod Provider overrides) to allow mocking of dependencies.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Performance & Optimization
+- **Rebuilds**: Avoid unnecessary rebuilds. Use const constructors wherever possible. Use ref.watch selectively to limit state rebuilds.
+- **Asset Management**: Images and heavy assets MUST be compressed and appropriately sized. Avoid synchronous heavy computations on the main thread.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### VII. Documentation
+- **Feature Docs**: Every major feature MUST include a README.md explaining its purpose, architecture, and state.
+- **Code Comments**: Public APIs MUST have /// DartDoc comments explaining *why* and *what*, not *how*.
+- **Repository README**: The root README.md MUST contain setup instructions, script definitions, and architectural overviews.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Non-Negotiables
+These absolute rules CANNOT be broken under any circumstances.
+1. **NO Direct Data Access from UI**: UI widgets calling APIs or databases directly will result in immediate PR rejection.
+2. **NO Hardcoded Strings inside UI**: All user-facing strings MUST be localized using flutter_localizations / intl or centralized constant files.
+3. **NO Committing Broken Tests**: Pushing code that breaks the test suite is prohibited. CI pipelines MUST pass.
+4. **NO Force Pushing to main/master**: Branch protection rules MUST be respected. All merges require at least ONE approval.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+*Consequences*: Repeated violations will require mandatory pair programming on future PRs and remedial architecture reviews.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- **Amendments**: Changes to this constitution require a PR, team discussion, and majority approval from lead maintainers.
+- **Versioning**: Using Semantic Versioning (MAJOR.MINOR.PATCH) for this document. MAJOR format changes, MINOR principle additions, PATCH wording.
+- **Compliance**: All Pull Requests MUST be reviewed against these rules.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 2.0.0 | **Ratified**: 2026-03-29 | **Last Amended**: 2026-03-29

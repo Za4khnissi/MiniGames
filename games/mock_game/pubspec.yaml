@@ -1,0 +1,20 @@
+name: mock_game
+description: "Mock game used for testing dynamic module injection."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  go_router: ^13.2.0
+  modular_minigames:
+    path: ../../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
