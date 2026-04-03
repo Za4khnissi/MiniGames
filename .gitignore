@@ -16,11 +16,7 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains ignore settings provided by the editor.
-.vscode/
-
 # Flutter/Dart/Pub related
-**/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
 .flutter-plugins
@@ -29,6 +25,8 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+**/build/
+**/pubspec.lock
 
 # Web related
 lib/generated_plugin_registrant.dart
@@ -45,27 +43,13 @@ app.*.map.json
 /android/app/release
 
 # iOS
-**/ios/Pods/
-**/ios/.symlinks/
-**/ios/Flutter/App.framework
-**/ios/Flutter/Flutter.framework
-**/ios/Flutter/Flutter.podspec
-**/ios/Flutter/Generated.xcconfig
-**/ios/Flutter/app.flx
-**/ios/Flutter/app.zip
-**/ios/Flutter/flutter_assets/
-**/ios/Flutter/flutter_export_environment.sh
-**/ios/ServiceDefinitions.json
-**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/
 
 # macOS
-**/macos/Flutter/GeneratedPluginRegistrant.swift
-**/macos/Flutter/ephemeral
-**/macos/Pods/
+**/macos/
 
 # Windows
-**/windows/flutter/ephemeral
-**/windows/flutter/generated_plugin_registrant.cc
+**/windows/
 
 # Linux
-**/linux/flutter/ephemeral
+**/linux/
